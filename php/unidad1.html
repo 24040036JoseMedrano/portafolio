@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- ESTILOS SOLO PARA UNIDADES - ACTUALIZADO A AZUL -->
+    <style>
+        :root {
+            --azul-principal: #0d6efd;
+            --azul-secundario: #1e88e5;
+            --azul-claro: #64b5f6;
+            --azul-oscuro: #0a58ca;
+            --gris: #f4f6f7;
+            --negro: #2c3e50;
+            --blanco: #ffffff;
+        }
+
+        body {
+            background-color: var(--gris);
+            color: var(--negro);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--azul-oscuro) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--blanco) !important;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        /* TITULOS */
+        h2 {
+            color: var(--negro);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--azul-principal), var(--azul-claro));
+            border-radius: 2px;
+        }
+
+        h4 {
+            color: var(--azul-principal);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           LINKS COMO BOTONES / CARDS - MEJORADO
+        ========================= */
+
+        ul {
+            padding-left: 0;
+        }
+
+        ul li {
+            list-style: none;
+            margin-bottom: 15px;
+            animation: slideInLeft 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        ul li:nth-child(1) { animation-delay: 0.1s; }
+        ul li:nth-child(2) { animation-delay: 0.2s; }
+        ul li:nth-child(3) { animation-delay: 0.3s; }
+        ul li:nth-child(4) { animation-delay: 0.4s; }
+        ul li:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        ul li a {
+            display: block;
+            background-color: var(--blanco);
+            border-left: 6px solid var(--azul-principal);
+            padding: 18px 22px;
+            border-radius: 10px;
+            color: var(--negro);
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        ul li a:hover::before {
+            left: 100%;
+        }
+
+        ul li a:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(13, 110, 253, 0.15);
+            border-left-color: var(--azul-claro);
+            color: var(--azul-oscuro);
+        }
+
+        ul li a:active {
+            transform: scale(0.98);
+        }
+
+        /* Iconos para los enlaces */
+        ul li a::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            color: var(--azul-principal);
+            font-weight: bold;
+        }
+
+        ul li a:hover::after {
+            opacity: 1;
+            right: 15px;
+        }
+
+        /* MODALES */
+        .modal-header {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario)) !important;
+            color: var(--blanco);
+            border-bottom: none;
+        }
+
+        .modal-footer .btn-secondary {
+            background-color: var(--azul-oscuro);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-footer .btn-secondary:hover {
+            background-color: var(--azul-principal);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
+        }
+
+        /* HR */
+        hr {
+            border: 2px solid;
+            border-image: linear-gradient(to right, var(--azul-principal), var(--azul-claro)) 1;
+            opacity: 0.5;
+            margin: 30px 0;
+        }
+
+        /* Efectos de tarjetas en el contenido */
+        .content-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--azul-principal);
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Tablas mejoradas */
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-oscuro));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+
+        /* Botones generales */
+        .btn-custom {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        /* Animación para los párrafos */
+        p {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="javascript:history.back()">
+            <i class="bi bi-arrow-left me-2"></i>Volver al Portafolio
+        </a>
+    </div>
+</nav>
+
+<div class="container my-4">
+
+<h2>Unidad 1: Introducción al Desarrollo Web Orientado a Servicios</h2>
+
+<p>
+Esta unidad introduce los conceptos fundamentales del desarrollo web
+orientado a servicios, la computación en la nube y las aplicaciones web híbridas.
+</p>
+
+<hr>
+
+<h4>📄 Investigaciones</h4>
+<ul>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalSOA">
+            1. Paradigma del desarrollo de aplicaciones orientadas a servicios
+        </a>
+    </li>
+
+    <li>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#modalSOA2">
+        2. Arquitectura Orientada a Servicios (SOA)
+    </a>
+</li>
+
+</ul>
+
+<hr>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalSOA" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    Paradigma del desarrollo de aplicaciones orientadas a servicios
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+  <div id="contenidoSOA" data-src="../investigaciones/U1/U1_Paradigma.html"></div>
+</div>
+
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalSOA2" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    Arquitectura Orientada a Servicios (SOA)
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+           <div class="modal-body">
+  <div id="contenidoSOA2" data-src="../investigaciones/U1/U1_Arquitectura_SOA.html"></div>
+</div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<h4>🧪 Prácticas</h4>
+<ul>
+    <li>
+        <a href="../practicas/U1/practica1.html">
+            Práctica 1 – Envío de correos con PHP
+        </a>
+    </li>
+</ul>
+
+
+<ul>
+    <li>
+        <a href="../practicas/U1/practica2.html">
+            Práctica 2 – Suscripción
+        </a>  
+</ul>
+
+
+</div> <!-- cierre del container principal -->
+
+<footer class="bg-dark text-white text-center p-3 mt-4">
+    <p class="mb-0">Portafolio de Evidencias - 2026</p>
+</footer>
+
+<!-- BOOTSTRAP JS (necesario para modales, navbar, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+async function cargarContenido(divId) {
+  const cont = document.getElementById(divId);
+  const src = cont?.dataset?.src;
+  if (!cont || !src) return;
+
+  if (cont.dataset.loaded === "1") return;
+
+  cont.innerHTML = `<div class="content-card"><p class="text-muted mb-0">Cargando contenido...</p></div>`;
+
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error("No se pudo cargar: " + src);
+    const html = await res.text();
+    cont.innerHTML = html;
+    cont.dataset.loaded = "1";
+  } catch (err) {
+    cont.innerHTML = `
+      <div class="content-card">
+        <h5 class="fw-bold">⚠️ Error</h5>
+        <p class="text-muted mb-0">
+          No se pudo cargar el contenido. Revisa la ruta del archivo: <b>${src}</b>
+        </p>
+      </div>`;
+  }
+}
+
+document.getElementById('modalSOA')?.addEventListener('shown.bs.modal', () => cargarContenido('contenidoSOA'));
+document.getElementById('modalSOA2')?.addEventListener('shown.bs.modal', () => cargarContenido('contenidoSOA2'));
+</script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,110 @@
+<div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">🗄️ Bases de Datos</h4>
+    <span class="badge bg-warning text-dark">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    Una <b>base de datos</b> almacena información de manera organizada para poder <b>consultar</b>, <b>insertar</b>,
+    <b>actualizar</b> y <b>eliminar</b> datos de forma eficiente. Se gestiona con un <b>SGBD</b> (Sistema Gestor de BD).
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">✅ Relacionales (SQL)</h6>
+        <ul class="mb-0">
+          <li>Datos en <b>tablas</b> (filas/columnas).</li>
+          <li>Relaciones con <b>llaves</b> (PK/FK).</li>
+          <li>Consultas con <b>SQL</b>.</li>
+          <li>Ejemplos: MySQL, PostgreSQL.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">⚡ NoSQL</h6>
+        <ul class="mb-0">
+          <li>Modelos flexibles: documentos, grafos, clave-valor.</li>
+          <li>Escala muy bien en ciertos escenarios.</li>
+          <li>Ejemplos: MongoDB, Redis.</li>
+          <li>Útil cuando los datos cambian mucho de forma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Conceptos clave</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Concepto</th>
+          <th>Descripción</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tabla</td>
+          <td>Estructura que guarda registros</td>
+          <td>Usuarios, Productos</td>
+        </tr>
+        <tr>
+          <td>Llave primaria (PK)</td>
+          <td>Identificador único por registro</td>
+          <td>id_usuario</td>
+        </tr>
+        <tr>
+          <td>Llave foránea (FK)</td>
+          <td>Conecta tablas entre sí</td>
+          <td>pedido.id_usuario → usuarios.id</td>
+        </tr>
+        <tr>
+          <td>Índice</td>
+          <td>Acelera búsquedas en columnas</td>
+          <td>Índice por correo</td>
+        </tr>
+        <tr>
+          <td>Consulta</td>
+          <td>Instrucción para obtener o modificar datos</td>
+          <td>SELECT, INSERT, UPDATE</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🧩 Ejemplo de modelo (mini)</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Tabla</th>
+          <th>Campos</th>
+          <th>Relación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>usuarios</td>
+          <td>id (PK), nombre, correo</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>pedidos</td>
+          <td>id (PK), id_usuario (FK), total</td>
+          <td>Muchos pedidos → 1 usuario</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🛡️ Buenas prácticas</h6>
+  <ul class="mb-0">
+    <li><b>Prepared statements</b> para evitar SQL Injection.</li>
+    <li>Validar datos (correo válido, campos requeridos).</li>
+    <li>Hacer <b>backups</b> y controlar accesos (roles).</li>
+    <li>Usar índices donde haya muchas búsquedas.</li>
+  </ul>
+</div>

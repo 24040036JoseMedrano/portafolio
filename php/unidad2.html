@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- ESTILOS SOLO PARA UNIDADES - ACTUALIZADO A AZUL -->
+    <style>
+        :root {
+            --azul-principal: #0d6efd;
+            --azul-secundario: #1e88e5;
+            --azul-claro: #64b5f6;
+            --azul-oscuro: #0a58ca;
+            --gris: #f4f6f7;
+            --negro: #2c3e50;
+            --blanco: #ffffff;
+        }
+
+        body {
+            background-color: var(--gris);
+            color: var(--negro);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--azul-oscuro) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--blanco) !important;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        /* TITULOS */
+        h2 {
+            color: var(--negro);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--azul-principal), var(--azul-claro));
+            border-radius: 2px;
+        }
+
+        h4 {
+            color: var(--azul-principal);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           LINKS COMO BOTONES / CARDS - MEJORADO
+        ========================= */
+
+        ul {
+            padding-left: 0;
+        }
+
+        ul li {
+            list-style: none;
+            margin-bottom: 15px;
+            animation: slideInLeft 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        ul li:nth-child(1) { animation-delay: 0.1s; }
+        ul li:nth-child(2) { animation-delay: 0.2s; }
+        ul li:nth-child(3) { animation-delay: 0.3s; }
+        ul li:nth-child(4) { animation-delay: 0.4s; }
+        ul li:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        ul li a {
+            display: block;
+            background-color: var(--blanco);
+            border-left: 6px solid var(--azul-principal);
+            padding: 18px 22px;
+            border-radius: 10px;
+            color: var(--negro);
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        ul li a:hover::before {
+            left: 100%;
+        }
+
+        ul li a:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(13, 110, 253, 0.15);
+            border-left-color: var(--azul-claro);
+            color: var(--azul-oscuro);
+        }
+
+        ul li a:active {
+            transform: scale(0.98);
+        }
+
+        /* Iconos para los enlaces */
+        ul li a::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            color: var(--azul-principal);
+            font-weight: bold;
+        }
+
+        ul li a:hover::after {
+            opacity: 1;
+            right: 15px;
+        }
+
+        /* MODALES */
+        .modal-header {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario)) !important;
+            color: var(--blanco);
+            border-bottom: none;
+        }
+
+        .modal-footer .btn-secondary {
+            background-color: var(--azul-oscuro);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-footer .btn-secondary:hover {
+            background-color: var(--azul-principal);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
+        }
+
+        /* HR */
+        hr {
+            border: 2px solid;
+            border-image: linear-gradient(to right, var(--azul-principal), var(--azul-claro)) 1;
+            opacity: 0.5;
+            margin: 30px 0;
+        }
+
+        /* Efectos de tarjetas en el contenido */
+        .content-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--azul-principal);
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Tablas mejoradas */
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-oscuro));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+
+        /* Botones generales */
+        .btn-custom {
+            background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        /* Animación para los párrafos */
+        p {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="javascript:history.back()">
+            <i class="bi bi-arrow-left me-2"></i>Volver al Portafolio
+        </a>
+    </div>
+</nav>
+
+<div class="container my-4">
+
+<h2>Unidad 2: Implementación de API</h2>
+
+<p>
+En esta unidad se estudia el consumo de APIs, métodos HTTP
+y el manejo de datos en formato JSON.
+</p>
+
+<hr>
+
+<h4>📄 Investigaciones</h4>
+<ul>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalGeo">Geolocalización</a>
+    </li>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalRedes">Redes Sociales</a>
+    </li>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalBD">Bases de Datos</a>
+    </li>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalOnline">Plataformas On-Line</a>
+    </li>
+    <li>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#modalStreaming">Plataformas Streaming</a>
+    </li>
+</ul>
+
+<hr>
+
+<h4>🧪 Prácticas</h4>
+<ul>
+    <li>
+        <a href="../practicas/U2/practica1.html">Práctica – Consumo de API REST</a>
+    </li>
+</ul>
+
+<!-- ================= MODALS U2 ================= -->
+
+<div class="modal fade" id="modalGeo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Geolocalización</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">📍 Geolocalización</h4>
+    <span class="badge bg-primary">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    La <b>geolocalización</b> es la capacidad de identificar la ubicación aproximada o exacta de un dispositivo
+    (latitud/longitud) utilizando diferentes fuentes como <b>GPS</b>, <b>Wi-Fi</b>, <b>red móvil</b> o <b>IP</b>.
+    Se usa para ofrecer servicios basados en ubicación (LBS: Location-Based Services).
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🧭 Fuentes de ubicación</h6>
+        <ul class="mb-0">
+          <li><b>GPS:</b> alta precisión en exteriores, puede gastar más batería.</li>
+          <li><b>Wi-Fi:</b> útil en interiores; estima con redes cercanas.</li>
+          <li><b>Torres celulares:</b> funciona en casi todos lados, menor precisión.</li>
+          <li><b>Dirección IP:</b> aproximada (ciudad/zona), depende del proveedor.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🧩 ¿Qué datos devuelve?</h6>
+        <ul class="mb-0">
+          <li><b>Latitud</b> y <b>longitud</b> (coordenadas).</li>
+          <li><b>Precisión</b> (radio estimado en metros).</li>
+          <li><b>Altitud</b> (a veces, no siempre).</li>
+          <li><b>Velocidad / dirección</b> (si el dispositivo se mueve).</li>
+          <li><b>Timestamp</b> (momento en que se obtuvo).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Comparación de métodos</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Método</th>
+          <th>Precisión</th>
+          <th>Funciona mejor en</th>
+          <th>Observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GPS</td>
+          <td>Alta</td>
+          <td>Exteriores</td>
+          <td>Puede consumir batería, requiere señal satelital.</td>
+        </tr>
+        <tr>
+          <td>Wi-Fi</td>
+          <td>Media/Alta</td>
+          <td>Interiores</td>
+          <td>Depende de redes cercanas y su base de datos.</td>
+        </tr>
+        <tr>
+          <td>Red móvil</td>
+          <td>Media/Baja</td>
+          <td>Zonas con cobertura celular</td>
+          <td>Útil cuando GPS no está disponible.</td>
+        </tr>
+        <tr>
+          <td>IP</td>
+          <td>Baja</td>
+          <td>Estimación general</td>
+          <td>Normalmente solo ciudad o región.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🛠️ Usos comunes</h6>
+  <div class="row g-3 mb-3">
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🗺️ Mapas y rutas</h6>
+        <p class="mb-0">Calcular caminos, tráfico, tiempos de llegada.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🚗 Transporte</h6>
+        <p class="mb-0">Pedir viajes, ubicar conductor/usuario en tiempo real.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">📦 Entregas</h6>
+        <p class="mb-0">Seguimiento de pedidos y zonas de entrega.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">📣 Marketing local</h6>
+        <p class="mb-0">Promociones según cercanía (tiendas cercanas).</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🧷 Geocercas</h6>
+        <p class="mb-0">Alertas al entrar/salir de una zona (geofencing).</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🛡️ Seguridad</h6>
+        <p class="mb-0">Detección de accesos sospechosos por ubicación.</p>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">🔐 Privacidad y buenas prácticas</h6>
+  <ul class="mb-3">
+    <li>Pedir permiso <b>solo cuando sea necesario</b> (no al cargar la página).</li>
+    <li>Explicar claramente <b>para qué</b> se usará la ubicación.</li>
+    <li>Guardar la ubicación con cuidado (es un dato sensible).</li>
+    <li>Usar la <b>precisión mínima</b> que tu app necesita.</li>
+  </ul>
+
+  <h6 class="fw-bold">📎 Mini ejemplo (explicación)</h6>
+  <div class="p-3 rounded border bg-light mb-0">
+    <p class="mb-2">
+      En la web, el navegador puede pedir permiso al usuario para obtener su ubicación. Si el usuario acepta,
+      se obtiene un objeto con coordenadas y precisión.
+    </p>
+    <ul class="mb-0">
+      <li><b>Éxito:</b> recibes latitud/longitud y los muestras en pantalla o los mandas a tu backend.</li>
+      <li><b>Error:</b> el usuario negó permisos o no hay señal suficiente para ubicar.</li>
+      <li><b>Recomendación:</b> funciona mejor en <b>HTTPS</b> por seguridad.</li>
+    </ul>
+  </div>
+</div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalRedes" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Redes Sociales</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">📱 Redes Sociales</h4>
+    <span class="badge bg-info text-dark">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    Las <b>redes sociales</b> son plataformas digitales que permiten crear perfiles, compartir contenido y
+    comunicarse con otras personas mediante <b>publicaciones</b>, <b>mensajería</b> y <b>comunidades</b>.
+    Hoy también se usan para marketing, servicio al cliente, educación y entretenimiento.
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="p-3 rounded border bg-light">
+        <h6 class="fw-bold mb-2">🔹 Elementos principales</h6>
+        <ul class="mb-0">
+          <li><b>Perfil:</b> datos del usuario, foto, biografía.</li>
+          <li><b>Feed:</b> lista de contenido recomendada.</li>
+          <li><b>Interacciones:</b> likes, comentarios, compartidos.</li>
+          <li><b>Mensajes:</b> chat 1 a 1 o grupos.</li>
+          <li><b>Moderación:</b> reportes, filtros, reglas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="p-3 rounded border bg-light">
+        <h6 class="fw-bold mb-2">⚙️ ¿Cómo “deciden” qué mostrar?</h6>
+        <ul class="mb-0">
+          <li>Intereses (temas que te gustan).</li>
+          <li>Interacción (a qué le das like/comentas).</li>
+          <li>Tiempo de visualización (si ves un video completo).</li>
+          <li>Relación (amigos, seguidos, cercanía).</li>
+          <li>Calidad/seguridad (evitar spam o contenido dañino).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Funcionalidades comunes</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Funcionalidad</th>
+          <th>¿Para qué sirve?</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Publicaciones</td>
+          <td>Compartir contenido con otros usuarios</td>
+          <td>Foto, texto, video corto</td>
+        </tr>
+        <tr>
+          <td>Reacciones</td>
+          <td>Medir interés e interacción</td>
+          <td>❤️ Like, ⭐ favorito</td>
+        </tr>
+        <tr>
+          <td>Mensajería</td>
+          <td>Comunicación privada</td>
+          <td>Chats, grupos</td>
+        </tr>
+        <tr>
+          <td>Hashtags</td>
+          <td>Organizar contenido por tema</td>
+          <td>#programación #tareas</td>
+        </tr>
+        <tr>
+          <td>Notificaciones</td>
+          <td>Informar actividad relevante</td>
+          <td>“Alguien comentó tu post”</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🔐 Seguridad y riesgos</h6>
+  <ul class="mb-3">
+    <li><b>Privacidad:</b> evitar publicar datos sensibles (dirección, escuela, etc.).</li>
+    <li><b>Phishing:</b> enlaces falsos que roban cuentas.</li>
+    <li><b>Suplantación:</b> perfiles clonados.</li>
+    <li><b>Configuración:</b> activar <b>2FA</b> (doble verificación) cuando se pueda.</li>
+  </ul>
+
+  <div class="alert alert-info mb-0">
+    <b>Dato útil:</b> En proyectos web se pueden integrar redes sociales con <b>OAuth</b> (login con Google/Facebook)
+    y botones de compartir, pero siempre cuidando permisos y datos del usuario.
+  </div>
+</div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalBD" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Bases de Datos</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">🗄️ Bases de Datos</h4>
+    <span class="badge bg-warning text-dark">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    Una <b>base de datos</b> almacena información de manera organizada para poder <b>consultar</b>, <b>insertar</b>,
+    <b>actualizar</b> y <b>eliminar</b> datos de forma eficiente. Se gestiona con un <b>SGBD</b> (Sistema Gestor de BD).
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">✅ Relacionales (SQL)</h6>
+        <ul class="mb-0">
+          <li>Datos en <b>tablas</b> (filas/columnas).</li>
+          <li>Relaciones con <b>llaves</b> (PK/FK).</li>
+          <li>Consultas con <b>SQL</b>.</li>
+          <li>Ejemplos: MySQL, PostgreSQL.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">⚡ NoSQL</h6>
+        <ul class="mb-0">
+          <li>Modelos flexibles: documentos, grafos, clave-valor.</li>
+          <li>Escala muy bien en ciertos escenarios.</li>
+          <li>Ejemplos: MongoDB, Redis.</li>
+          <li>Útil cuando los datos cambian mucho de forma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Conceptos clave</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Concepto</th>
+          <th>Descripción</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tabla</td>
+          <td>Estructura que guarda registros</td>
+          <td>Usuarios, Productos</td>
+        </tr>
+        <tr>
+          <td>Llave primaria (PK)</td>
+          <td>Identificador único por registro</td>
+          <td>id_usuario</td>
+        </tr>
+        <tr>
+          <td>Llave foránea (FK)</td>
+          <td>Conecta tablas entre sí</td>
+          <td>pedido.id_usuario → usuarios.id</td>
+        </tr>
+        <tr>
+          <td>Índice</td>
+          <td>Acelera búsquedas en columnas</td>
+          <td>Índice por correo</td>
+        </tr>
+        <tr>
+          <td>Consulta</td>
+          <td>Instrucción para obtener o modificar datos</td>
+          <td>SELECT, INSERT, UPDATE</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🧩 Ejemplo de modelo (mini)</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Tabla</th>
+          <th>Campos</th>
+          <th>Relación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>usuarios</td>
+          <td>id (PK), nombre, correo</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>pedidos</td>
+          <td>id (PK), id_usuario (FK), total</td>
+          <td>Muchos pedidos → 1 usuario</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🛡️ Buenas prácticas</h6>
+  <ul class="mb-0">
+    <li><b>Prepared statements</b> para evitar SQL Injection.</li>
+    <li>Validar datos (correo válido, campos requeridos).</li>
+    <li>Hacer <b>backups</b> y controlar accesos (roles).</li>
+    <li>Usar índices donde haya muchas búsquedas.</li>
+  </ul>
+</div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalOnline" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Plataformas On-Line</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">🌐 Plataformas On-Line</h4>
+    <span class="badge bg-success">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    Una <b>plataforma on-line</b> es un sistema accesible por Internet que ofrece servicios digitales
+    (educación, compras, productividad, soporte, etc.). Normalmente funciona con arquitectura cliente-servidor
+    y puede estar alojada en la nube.
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🖥️ Frontend</h6>
+        <p class="mb-0">Interfaz: HTML, CSS, JS. Lo que ve el usuario.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">⚙️ Backend</h6>
+        <p class="mb-0">Lógica y API: PHP, Node, Java, etc. Maneja reglas y seguridad.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🗃️ Base de datos</h6>
+        <p class="mb-0">Guarda usuarios, productos, historial, etc.</p>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Características y ejemplos</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Característica</th>
+          <th>¿Qué aporta?</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Acceso 24/7</td>
+          <td>Disponibilidad global</td>
+          <td>Tienda en línea</td>
+        </tr>
+        <tr>
+          <td>Escalabilidad</td>
+          <td>Soporta más usuarios</td>
+          <td>Servidor que aumenta recursos</td>
+        </tr>
+        <tr>
+          <td>Actualizaciones centralizadas</td>
+          <td>No reinstalas nada</td>
+          <td>Se actualiza el sitio y listo</td>
+        </tr>
+        <tr>
+          <td>Autenticación</td>
+          <td>Controla acceso por roles</td>
+          <td>Admin / Usuario</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🔐 Seguridad básica recomendada</h6>
+  <ul class="mb-3">
+    <li><b>HTTPS</b> para cifrar datos.</li>
+    <li>Contraseñas con <b>hash</b> (no guardarlas “en texto”).</li>
+    <li>Evitar ataques: <b>XSS</b>, <b>CSRF</b>, <b>inyecciones</b>.</li>
+    <li>Limitar intentos de login y usar sesiones seguras.</li>
+  </ul>
+
+  <div class="alert alert-success mb-0">
+    <b>Ejemplo real:</b> Un sistema escolar online maneja alumnos, materias y calificaciones; requiere login,
+    roles (admin/maestro/alumno) y base de datos para guardar todo.
+  </div>
+</div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalStreaming" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Plataformas Streaming</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">🎬 Plataformas Streaming</h4>
+    <span class="badge bg-danger">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    El <b>streaming</b> entrega contenido (video/audio) por Internet en tiempo real o bajo demanda,
+    sin descargar todo el archivo completo. La calidad puede adaptarse automáticamente según la conexión.
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light">
+        <h6 class="fw-bold mb-2">📺 Tipos</h6>
+        <ul class="mb-0">
+          <li><b>VOD:</b> ver cuando quieras (catálogo).</li>
+          <li><b>Live:</b> transmisión en vivo (hay latencia).</li>
+          <li><b>Audio:</b> música y podcasts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light">
+        <h6 class="fw-bold mb-2">🚀 ¿Qué hace que funcione “rápido”?</h6>
+        <ul class="mb-0">
+          <li><b>CDN</b>: servidores cercanos para cargar rápido.</li>
+          <li><b>Buffer</b>: precarga para evitar cortes.</li>
+          <li><b>Bitrate adaptativo</b>: cambia calidad según Internet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Conceptos técnicos</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Concepto</th>
+          <th>¿Qué significa?</th>
+          <th>Impacto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Buffering</td>
+          <td>Precargar contenido</td>
+          <td>Menos pausas</td>
+        </tr>
+        <tr>
+          <td>Latencia</td>
+          <td>Retraso en vivo</td>
+          <td>Se nota en eventos live</td>
+        </tr>
+        <tr>
+          <td>CDN</td>
+          <td>Distribución global</td>
+          <td>Mejor velocidad</td>
+        </tr>
+        <tr>
+          <td>Bitrate adaptativo</td>
+          <td>Calidad variable</td>
+          <td>Evita cortes con mala red</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">✅ Ventajas</h6>
+  <ul>
+    <li>Acceso inmediato desde muchos dispositivos.</li>
+    <li>Calidad adaptable.</li>
+    <li>Catálogo grande sin ocupar almacenamiento local.</li>
+  </ul>
+
+  <h6 class="fw-bold">⚠️ Desventajas</h6>
+  <ul class="mb-0">
+    <li>Consume muchos datos móviles.</li>
+    <li>Depende de buena conexión.</li>
+    <li>Posibles cortes si hay saturación de red.</li>
+  </ul>
+</div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div> <!-- cierre del container principal -->
+
+<footer class="bg-dark text-white text-center p-3 mt-4">
+    <p class="mb-0">Portafolio de Evidencias - 2026</p>
+</footer>
+
+<!-- BOOTSTRAP JS (necesario para modales, navbar, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+

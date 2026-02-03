@@ -1,0 +1,140 @@
+<div class="content-card">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h4 class="fw-bold mb-0">📍 Geolocalización</h4>
+    <span class="badge bg-primary">Unidad 2</span>
+  </div>
+
+  <p class="text-muted mb-3">
+    La <b>geolocalización</b> es la capacidad de identificar la ubicación aproximada o exacta de un dispositivo
+    (latitud/longitud) utilizando diferentes fuentes como <b>GPS</b>, <b>Wi-Fi</b>, <b>red móvil</b> o <b>IP</b>.
+    Se usa para ofrecer servicios basados en ubicación (LBS: Location-Based Services).
+  </p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🧭 Fuentes de ubicación</h6>
+        <ul class="mb-0">
+          <li><b>GPS:</b> alta precisión en exteriores, puede gastar más batería.</li>
+          <li><b>Wi-Fi:</b> útil en interiores; estima con redes cercanas.</li>
+          <li><b>Torres celulares:</b> funciona en casi todos lados, menor precisión.</li>
+          <li><b>Dirección IP:</b> aproximada (ciudad/zona), depende del proveedor.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-2">🧩 ¿Qué datos devuelve?</h6>
+        <ul class="mb-0">
+          <li><b>Latitud</b> y <b>longitud</b> (coordenadas).</li>
+          <li><b>Precisión</b> (radio estimado en metros).</li>
+          <li><b>Altitud</b> (a veces, no siempre).</li>
+          <li><b>Velocidad / dirección</b> (si el dispositivo se mueve).</li>
+          <li><b>Timestamp</b> (momento en que se obtuvo).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">📌 Tabla: Comparación de métodos</h6>
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-secondary">
+        <tr>
+          <th>Método</th>
+          <th>Precisión</th>
+          <th>Funciona mejor en</th>
+          <th>Observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GPS</td>
+          <td>Alta</td>
+          <td>Exteriores</td>
+          <td>Puede consumir batería, requiere señal satelital.</td>
+        </tr>
+        <tr>
+          <td>Wi-Fi</td>
+          <td>Media/Alta</td>
+          <td>Interiores</td>
+          <td>Depende de redes cercanas y su base de datos.</td>
+        </tr>
+        <tr>
+          <td>Red móvil</td>
+          <td>Media/Baja</td>
+          <td>Zonas con cobertura celular</td>
+          <td>Útil cuando GPS no está disponible.</td>
+        </tr>
+        <tr>
+          <td>IP</td>
+          <td>Baja</td>
+          <td>Estimación general</td>
+          <td>Normalmente solo ciudad o región.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold">🛠️ Usos comunes</h6>
+  <div class="row g-3 mb-3">
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🗺️ Mapas y rutas</h6>
+        <p class="mb-0">Calcular caminos, tráfico, tiempos de llegada.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🚗 Transporte</h6>
+        <p class="mb-0">Pedir viajes, ubicar conductor/usuario en tiempo real.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">📦 Entregas</h6>
+        <p class="mb-0">Seguimiento de pedidos y zonas de entrega.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">📣 Marketing local</h6>
+        <p class="mb-0">Promociones según cercanía (tiendas cercanas).</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🧷 Geocercas</h6>
+        <p class="mb-0">Alertas al entrar/salir de una zona (geofencing).</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="p-3 rounded border bg-light h-100">
+        <h6 class="fw-bold mb-1">🛡️ Seguridad</h6>
+        <p class="mb-0">Detección de accesos sospechosos por ubicación.</p>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="fw-bold">🔐 Privacidad y buenas prácticas</h6>
+  <ul class="mb-3">
+    <li>Pedir permiso <b>solo cuando sea necesario</b> (no al cargar la página).</li>
+    <li>Explicar claramente <b>para qué</b> se usará la ubicación.</li>
+    <li>Guardar la ubicación con cuidado (es un dato sensible).</li>
+    <li>Usar la <b>precisión mínima</b> que tu app necesita.</li>
+  </ul>
+
+  <h6 class="fw-bold">📎 Mini ejemplo (explicación)</h6>
+  <div class="p-3 rounded border bg-light mb-0">
+    <p class="mb-2">
+      En la web, el navegador puede pedir permiso al usuario para obtener su ubicación. Si el usuario acepta,
+      se obtiene un objeto con coordenadas y precisión.
+    </p>
+    <ul class="mb-0">
+      <li><b>Éxito:</b> recibes latitud/longitud y los muestras en pantalla o los mandas a tu backend.</li>
+      <li><b>Error:</b> el usuario negó permisos o no hay señal suficiente para ubicar.</li>
+      <li><b>Recomendación:</b> funciona mejor en <b>HTTPS</b> por seguridad.</li>
+    </ul>
+  </div>
+</div>
